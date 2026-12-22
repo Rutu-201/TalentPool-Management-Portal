@@ -1,0 +1,380 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-md-2 p-0">
+      <app-sidebar></app-sidebar>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10">
+
+      <div class="container mt-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+          <div>
+            <h2>Add Candidate</h2>
+            <p class="text-muted">
+              Add a new candidate to your talent pool
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="backToCandidates()">
+
+            ← Back to Candidates
+
+          </button>
+
+        </div>
+
+
+        <!-- Form Card -->
+        <div class="card shadow-sm">
+
+          <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+              Candidate Information
+            </h5>
+
+          </div>
+
+
+          <div class="card-body">
+
+            <form
+              #candidateForm="ngForm"
+              (ngSubmit)="addCandidate(candidateForm)">
+
+              <div class="row">
+
+
+                <!-- First Name -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    First Name <span class="text-danger">*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="firstName"
+                    [(ngModel)]="candidate.firstName"
+                    required
+                    placeholder="Enter first name">
+
+                </div>
+
+
+                <!-- Last Name -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Last Name <span class="text-danger">*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="lastName"
+                    [(ngModel)]="candidate.lastName"
+                    required
+                    placeholder="Enter last name">
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Email <span class="text-danger">*</span>
+                  </label>
+
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    [(ngModel)]="candidate.email"
+                    required
+                    placeholder="Enter email">
+
+                </div>
+
+
+                <!-- Mobile -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Mobile Number <span class="text-danger">*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="mobileNumber"
+                    [(ngModel)]="candidate.mobileNumber"
+                    required
+                    placeholder="Enter mobile number">
+
+                </div>
+
+
+                <!-- Gender -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Gender
+                  </label>
+
+                  <select
+                    class="form-select"
+                    name="gender"
+                    [(ngModel)]="candidate.gender">
+
+                    <option value="">
+                      Select Gender
+                    </option>
+
+                    <option value="Male">
+                      Male
+                    </option>
+
+                    <option value="Female">
+                      Female
+                    </option>
+
+                    <option value="Other">
+                      Other
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <!-- Date of Birth -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Date of Birth
+                  </label>
+
+                  <input
+                    type="date"
+                    class="form-control"
+                    name="dateOfBirth"
+                    [(ngModel)]="candidate.dateOfBirth">
+
+                </div>
+
+
+                <!-- Qualification -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Qualification
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="qualification"
+                    [(ngModel)]="candidate.qualification"
+                    placeholder="e.g. B.E. Computer">
+
+                </div>
+
+
+                <!-- Experience -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Experience
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="experience"
+                    [(ngModel)]="candidate.experience"
+                    placeholder="e.g. 2 Years">
+
+                </div>
+
+
+                <!-- Skills -->
+                <div class="col-md-12 mb-3">
+
+                  <label class="form-label">
+                    Skills
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="skills"
+                    [(ngModel)]="candidate.skills"
+                    placeholder="e.g. Java, Spring Boot, Angular, MySQL">
+
+                </div>
+
+
+                <!-- Location -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Location
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="location"
+                    [(ngModel)]="candidate.location"
+                    placeholder="e.g. Pune">
+
+                </div>
+
+
+                <!-- Current Company -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Current Company
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="currentCompany"
+                    [(ngModel)]="candidate.currentCompany"
+                    placeholder="Enter current company">
+
+                </div>
+
+
+                <!-- Expected Salary -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Expected Salary
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="expectedSalary"
+                    [(ngModel)]="candidate.expectedSalary"
+                    placeholder="e.g. 6 LPA">
+
+                </div>
+
+
+                <!-- Notice Period -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Notice Period
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="noticePeriod"
+                    [(ngModel)]="candidate.noticePeriod"
+                    placeholder="e.g. 30 Days">
+
+                </div>
+
+
+                <!-- Status -->
+                <div class="col-md-6 mb-3">
+
+                  <label class="form-label">
+                    Status
+                  </label>
+
+                  <select
+                    class="form-select"
+                    name="status"
+                    [(ngModel)]="candidate.status">
+
+                    <option value="APPLIED">
+                      APPLIED
+                    </option>
+
+                    <option value="SHORTLISTED">
+                      SHORTLISTED
+                    </option>
+
+                    <option value="INTERVIEW">
+                      INTERVIEW
+                    </option>
+
+                    <option value="OFFERED">
+                      OFFERED
+                    </option>
+
+                    <option value="JOINED">
+                      JOINED
+                    </option>
+
+                    <option value="REJECTED">
+                      REJECTED
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+
+              <!-- Buttons -->
+              <div class="mt-4">
+
+                <button
+                  type="submit"
+                  class="btn btn-primary me-2"
+                  [disabled]="candidateForm.invalid">
+
+                  Add Candidate
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  (click)="backToCandidates()">
+
+                  Cancel
+
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,139 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-2 p-0">
+      <app-sidebar></app-sidebar>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10">
+      <div class="container-fluid mt-4">
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+          <div>
+
+            <h2>Candidate Management</h2>
+
+            <p class="text-muted">
+              Manage candidates in your talent pool
+            </p>
+
+          <button
+  class="btn btn-primary"
+  routerLink="/add-candidate">
+
+  + Add Candidate
+
+</button>
+
+
+        <!-- Search -->
+        <div class="card shadow-sm mb-3">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Search candidate by name or email"
+                  [(ngModel)]="searchText"
+                (input)="onSearch()">
+              </div>
+
+              <div class="col-md-4">
+                <select
+                    class="form-select"
+                    [(ngModel)]="selectedStatus"
+                    (change)="onStatusChange()">
+                    <option value="ALL">All Status</option>
+                    <option value="APPLIED">Applied</option>
+                    <option value="SHORTLISTED">Shortlisted</option>
+                   <option value="INTERVIEW">Interview</option>
+                   <option value="SELECTED">Selected</option>
+                   <option value="REJECTED">Rejected</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Candidate Table -->
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h5 class="mb-0">
+              Candidates
+            </h5>
+
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>Skills</th>
+                  <th>Experience</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+  <tr *ngFor="let candidate of filteredCandidates">
+
+    <td>{{ candidate.id }}</td>
+    <td>{{ candidate.firstName }}
+      {{ candidate.lastName }}</td>
+    <td>{{ candidate.email }}</td>
+    <td>{{ candidate.mobileNumber }}</td>
+    <td>{{ candidate.skills }}</td>
+    <td>{{ candidate.experience }}</td>
+    <td>{{ candidate.status }}</td>
+
+    <td>
+
+      <button
+        class="btn btn-info btn-sm me-2"
+        [routerLink]="['/candidate-details', candidate.id]">
+        View
+      </button>
+
+      <button
+        class="btn btn-warning btn-sm me-2"
+        [routerLink]="['/edit-candidate', candidate.id]">
+        Edit
+      </button>
+
+      <button
+        class="btn btn-danger btn-sm"
+        (click)="deleteCandidate(candidate.id!)">
+        Delete
+      </button>
+
+    </td>
+
+  </tr>
+
+  <tr *ngIf="filteredCandidates.length === 0">
+    <td colspan="8" class="text-center py-3">
+      No candidates found.
+    </td>
+  </tr>
+
+</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

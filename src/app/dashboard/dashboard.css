@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card h2 {
+  font-size: 32px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  transition: 0.2s;
+}

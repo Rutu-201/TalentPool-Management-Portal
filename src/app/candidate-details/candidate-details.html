@@ -1,0 +1,265 @@
+<app-header></app-header>
+
+<div class="main-container">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+      <div>
+        <h1>Candidate Details</h1>
+        <p>View complete candidate information</p>
+      </div>
+
+      <button
+        class="back-btn"
+        (click)="backToCandidates()">
+
+        ← Back to Candidates
+
+      </button>
+
+    </div>
+
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container">
+
+      <div class="spinner"></div>
+
+      <p>Loading candidate details...</p>
+
+    </div>
+
+
+    <!-- Candidate Details -->
+    <div
+      *ngIf="!loading && candidate"
+      class="candidate-wrapper">
+
+
+      <!-- Profile Card -->
+      <div class="profile-card">
+
+        <div class="profile-avatar">
+
+          {{ candidate.firstName?.charAt(0) }}
+          {{ candidate.lastName?.charAt(0) }}
+
+        </div>
+
+
+        <div class="profile-info">
+
+          <h2>
+            {{ candidate.firstName }}
+            {{ candidate.lastName }}
+          </h2>
+
+          <p class="email">
+            {{ candidate.email }}
+          </p>
+
+          <span class="status-badge">
+            {{ candidate.status }}
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Information Grid -->
+      <div class="details-grid">
+
+
+        <!-- Personal Information -->
+        <div class="info-card">
+
+          <div class="card-title">
+
+            <span class="icon">👤</span>
+
+            <h3>Personal Information</h3>
+
+          </div>
+
+          <div class="info-list">
+
+            <div class="info-item">
+              <span>ID</span>
+              <strong>#{{ candidate.id }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>First Name</span>
+              <strong>{{ candidate.firstName }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Last Name</span>
+              <strong>{{ candidate.lastName }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Email</span>
+              <strong>{{ candidate.email }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Mobile</span>
+              <strong>{{ candidate.mobileNumber }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Gender</span>
+              <strong>{{ candidate.gender }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Date of Birth</span>
+              <strong>{{ candidate.dateOfBirth }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Location</span>
+              <strong>{{ candidate.location }}</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Professional Information -->
+        <div class="info-card">
+
+          <div class="card-title">
+
+            <span class="icon">💼</span>
+
+            <h3>Professional Information</h3>
+
+          </div>
+
+          <div class="info-list">
+
+            <div class="info-item">
+              <span>Qualification</span>
+              <strong>{{ candidate.qualification }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Experience</span>
+              <strong>{{ candidate.experience }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Current Company</span>
+              <strong>{{ candidate.currentCompany }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Expected Salary</span>
+              <strong>{{ candidate.expectedSalary }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Notice Period</span>
+              <strong>{{ candidate.noticePeriod }}</strong>
+            </div>
+
+            <div class="info-item">
+              <span>Status</span>
+
+              <strong>
+                <span class="status-badge small">
+                  {{ candidate.status }}
+                </span>
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Skills Card -->
+      <div class="skills-card">
+
+        <div class="card-title">
+
+          <span class="icon">⚡</span>
+
+          <h3>Technical Skills</h3>
+
+        </div>
+
+        <div class="skills-container">
+
+          <span
+            *ngFor="let skill of candidate.skills?.split(',')"
+            class="skill-badge">
+
+            {{ skill.trim() }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Action Buttons -->
+      <div class="action-section">
+
+        <button
+          class="edit-btn"
+          [routerLink]="['/edit-candidate', candidate.id]">
+
+          ✏ Edit Candidate
+
+        </button>
+
+        <button
+          class="back-outline-btn"
+          (click)="backToCandidates()">
+
+          ← Back to List
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Candidate Not Found -->
+    <div
+      *ngIf="!loading && !candidate"
+      class="not-found">
+
+      <h2>Candidate Not Found</h2>
+
+      <p>The requested candidate does not exist.</p>
+
+      <button
+        class="back-btn"
+        (click)="backToCandidates()">
+
+        Back to Candidates
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<app-footer></app-footer>
